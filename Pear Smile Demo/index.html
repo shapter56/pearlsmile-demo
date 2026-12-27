@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PearlSmile Dental Studio — Gentle dentistry, instant booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2e4f;--teal:#0e6e78;--blue:#6fa8dc;--lime:#e6fa6e;--bg:#f7fafb;--muted:#526777}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:16px/1.6 "Inter Tight",system-ui,sans-serif;background:var(--bg);color:var(--navy);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.1;font-weight:500;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:32px}
+.wrap{width:min(1140px,100% - 32px);margin:auto}
+nav{position:sticky;top:0;z-index:20;background:#f7fafbee;backdrop-filter:blur(10px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-size:1.3rem;font-weight:600}
+.links{display:flex;gap:32px;color:var(--muted)}
+.btn{display:inline-block;border:0;border-radius:99px;padding:12px 22px;font:500 1rem inherit;font-family:inherit;background:var(--navy);color:#fff;cursor:pointer}
+.btn.lime{background:var(--lime);color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.frame{background:linear-gradient(120deg,#d3e3a8,#bce6c4 55%,#aed4e6);padding:clamp(10px,3vw,40px)}
+.hero{max-width:1200px;margin:auto;background:var(--blue);border-radius:48px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;padding:clamp(24px,5vw,64px);position:relative}
+h1{font-size:clamp(2.8rem,6.4vw,5.6rem);line-height:.98;font-weight:400;letter-spacing:-.045em}
+.sub{margin:24px 0;max-width:46ch;font-size:1.1rem}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.faces{margin-top:32px}
+.faces span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin-right:-26px;border:2px solid var(--blue);background:#fff;font-weight:600}
+.faces span:nth-child(2){background:var(--lime)}
+.faces p{margin-left:38px}
+.art{position:relative;min-height:420px;display:grid;place-items:center}
+.art svg,.art img{width:100%;max-width:440px;max-height:520px;object-fit:contain}
+.stat{position:absolute;left:0;bottom:24px;background:#fff;border-radius:40% 40% 28px 28px/22% 22% 28px 28px;padding:24px 20px;text-align:center;line-height:1.3;color:var(--teal)}
+.stat b{display:block;font-size:2.2rem;font-weight:500}
+.badge{position:absolute;bottom:-56px;left:50%;width:128px;height:128px;margin-left:-64px;background:var(--lime);border-radius:50%}
+.badge svg{width:100%;height:100%;animation:spin 16s linear infinite}
+.badge i{position:absolute;inset:0;display:grid;place-items:center;font:normal 2.4rem sans-serif}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding:96px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border-radius:24px;padding:28px;border:1px solid #e1ebee}
+.card h3{font-size:1.35rem;margin-bottom:10px}
+.card p{color:var(--muted)}
+.price{margin-top:20px;font-weight:600;color:var(--teal)!important}
+.why{background:var(--navy);color:#fff;border-radius:32px;padding:48px}
+.why .grid div{border-top:2px solid var(--lime);padding-top:16px}
+blockquote{margin-bottom:16px;font-size:1.1rem}
+#book .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:500}
+input,select{width:100%;font:inherit;padding:12px 14px;border:1px solid #c5d6dc;border-radius:12px;background:#fff;color:var(--navy)}
+#status{font-weight:500}
+#done{background:#e4f5ee;text-align:center}
+footer{margin-top:96px;background:var(--navy);color:#cfdde8;padding:48px 0 96px}
+footer small{display:block;margin-top:32px;opacity:.7}
+#fab{position:fixed;right:20px;bottom:20px;z-index:40;background:var(--teal);box-shadow:0 8px 24px #0b2e4f55}
+#chat{position:fixed;right:20px;bottom:84px;z-index:40;width:min(370px,100vw - 32px);height:min(540px,100vh - 110px);background:#fff;border-radius:24px;box-shadow:0 20px 60px #0b2e4f44;display:flex;flex-direction:column;overflow:hidden}
+#chat[hidden],[hidden]{display:none!important}
+.head{background:var(--navy);color:#fff;padding:16px 20px;font-weight:600}
+#log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.msg{padding:10px 14px;border-radius:16px;background:#edf3f5;max-width:85%;white-space:pre-wrap;align-self:flex-start}
+.msg.me{background:var(--teal);color:#fff;align-self:flex-end}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px}
+.chips button{font:inherit;font-size:.85rem;border:1px solid var(--teal);color:var(--teal);background:none;border-radius:99px;padding:5px 11px;cursor:pointer}
+#cf{display:flex;gap:8px;padding:12px 16px}
+@media(max-width:820px){.links{display:none}.hero,#book .wrap{grid-template-columns:1fr}.why{padding:28px}.hero{border-radius:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.badge svg{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#">🦷 PearlSmile</a>
+  <div class="links"><a href="#services">Services</a><a href="#why">Why Us</a><a href="#reviews">Testimonials</a></div>
+  <a class="btn" href="#book">Book Appointment</a>
+</div></nav>
+
+<header class="frame">
+<div class="hero">
+  <div>
+    <h1>Painless dentistry. Booked in seconds.</h1>
+    <p class="sub">Modern, gentle treatment for a healthy, confident smile. Request your visit online at any hour.</p>
+    <div class="row">
+      <a class="btn lime" href="#book">Book Free Consultation</a>
+      <button class="btn ghost" id="openChat">Chat with AI Assistant</button>
+    </div>
+    <div class="row faces"><span>AK</span><span>SM</span><span>+2k</span><p>smiles cared for</p></div>
+  </div>
+  <div class="art">
+    <!-- To use your own hero photo, replace this SVG with <img src="hero.png" alt="..."> -->
+    <svg viewBox="0 0 300 380" role="img" aria-label="Dental implant">
+      <defs><linearGradient id="m" x2="1"><stop stop-color="#71808c"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#667682"/></linearGradient>
+      <radialGradient id="t" cx=".35" cy=".3" r=".8"><stop stop-color="#fff"/><stop offset="1" stop-color="#cbdbe6"/></radialGradient></defs>
+      <path fill="url(#t)" d="M50 45C85 5 125 45 150 45S220 5 253 45C295 100 250 190 225 230H75C50 190 5 100 50 45Z"/>
+      <path fill="url(#m)" d="M70 230h160v35H70zM90 271h120v18H90zM96 295h108v18H96zM104 319h92v18h-92zM115 343h70l-18 28h-34z"/>
+    </svg>
+    <div class="stat"><b>98%</b>loyal dental<br>patients</div>
+  </div>
+  <a class="badge" href="#book" aria-label="Book your consultation">
+    <svg viewBox="0 0 128 128" aria-hidden="true"><path id="c" fill="none" d="M64 14a50 50 0 1 1-.1 0"/><text font-size="11" fill="#0b2e4f"><textPath href="#c" textLength="310">BOOK YOUR CONSULTATION • BOOK YOUR CONSULTATION •</textPath></text></svg><i>↗</i>
+  </a>
+</div>
+</header>
+
+<main>
+<section id="services"><div class="wrap">
+  <h2>Our services</h2>
+  <div class="grid">
+    <article class="card"><h3>Teeth Whitening</h3><p>Professional whitening that lifts stains, with care for sensitive teeth.</p><p class="price">From $149</p></article>
+    <article class="card"><h3>Dental Implants</h3><p>Secure, natural-looking replacements for missing teeth, planned with 3D imaging.</p><p class="price">From $1,200</p></article>
+    <article class="card"><h3>Invisible Aligners</h3><p>Clear, removable trays that straighten teeth discreetly.</p><p class="price">From $2,500</p></article>
+    <article class="card"><h3>Routine Checkups</h3><p>Exam, cleaning and early problem detection in one relaxed visit.</p><p class="price">From $60</p></article>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap why">
+  <h2>Why patients choose us</h2>
+  <div class="grid">
+    <div><h3>Experienced Dentists</h3><p>A skilled team that explains every step before starting.</p></div>
+    <div><h3>Zero Wait Time</h3><p>Timed appointments designed so your chair is ready when you are.</p></div>
+    <div><h3>24/7 Instant Booking</h3><p>Send a request day or night and get an instant acknowledgement.</p></div>
+  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <h2>What patients say</h2>
+  <div class="grid">
+    <figure class="card"><blockquote>“I used to dread dentists. My filling was done before I had time to worry.”</blockquote><figcaption>Ayesha K.</figcaption></figure>
+    <figure class="card"><blockquote>“Booked at midnight, seen two days later. Very smooth.”</blockquote><figcaption>Daniel R.</figcaption></figure>
+    <figure class="card"><blockquote>“They explained my implant plan clearly, including every cost.”</blockquote><figcaption>Sara M.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <div><h2>Request an appointment</h2><p>Tell us what you need and your preferred date. Our team will confirm the time.</p></div>
+  <div>
+    <form id="form" class="card">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Phone / WhatsApp<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Service<select name="service" required><option value="">Choose a service</option><option>Teeth Whitening</option><option>Dental Implants</option><option>Invisible Aligners</option><option>Routine Checkup</option><option>Free Consultation</option></select></label>
+      <label>Preferred date<input name="date" type="date" required></label>
+      <button class="btn">Request appointment</button>
+      <p id="status" role="alert"></p>
+    </form>
+    <div id="done" class="card" role="status" hidden><h3>Request received</h3><p id="doneText"></p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><h3>PearlSmile Dental Studio</h3><p>Gentle, modern dentistry.</p></div>
+    <div><h3>Clinic hours</h3><p>Mon–Sat: 9 am – 7 pm<br>Sunday: closed</p></div>
+    <div><h3>Location</h3><p>24 Harbour Avenue, Suite 3<br>Your City</p></div>
+  </div>
+  <small>Powered by NexFlow AI Automation. Portfolio demo: the clinic, reviews, figures and prices are fictional.</small>
+</div></footer>
+
+<button class="btn" id="fab" aria-expanded="false" aria-controls="chat">💬 Chat</button>
+<div id="chat" role="dialog" aria-label="PearlSmile AI Assistant" hidden>
+  <div class="head">PearlSmile AI Assistant • Online</div>
+  <div id="log" aria-live="polite"><div class="msg">Hi! I can help with prices, booking and clinic hours. What would you like to know?</div></div>
+  <div class="chips"><button>Check Prices</button><button>Book Appointment</button><button>Clinic Hours</button></div>
+  <form id="cf" style="display:flex"><input id="text" aria-label="Your message" placeholder="Type a message" maxlength="500" autocomplete="off"><button class="btn">Send</button></form>
+</div>
+
+<script>
+const MAKE_WEBHOOK_URL = "";          // paste your Make.com webhook URL
+const CHAT_API_ENDPOINT = "/api/chat"; // your serverless function
+const $ = s => document.querySelector(s);
+
+// Appointment form
+const form = $("#form"), now = new Date();
+form.date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = form.querySelector("button");
+  btn.disabled = true; btn.textContent = "Sending…"; $("#status").textContent = "";
+  try {
+    if (MAKE_WEBHOOK_URL) {
+      const r = await fetch(MAKE_WEBHOOK_URL, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+      if (!r.ok) throw new Error(r.status);
+    }
+    $("#doneText").textContent = MAKE_WEBHOOK_URL
+      ? "Thank you. Our team will contact you to confirm your time."
+      : "Demo mode: your details were not sent. Connect the webhook to save leads.";
+    form.hidden = true; $("#done").hidden = false;
+  } catch {
+    $("#status").textContent = "Your request wasn't sent. Please try again or call the clinic.";
+    btn.disabled = false; btn.textContent = "Request appointment";
+  }
+});
+
+// Chat widget
+const chat = $("#chat"), fab = $("#fab"), log = $("#log"), input = $("#text");
+function toggle(open) {
+  chat.hidden = !open; fab.setAttribute("aria-expanded", open);
+  fab.textContent = open ? "✕ Close" : "💬 Chat";
+  if (open) input.focus();
+}
+fab.onclick = () => toggle(chat.hidden);
+$("#openChat").onclick = () => toggle(true);
+addEventListener("keydown", e => e.key === "Escape" && toggle(false));
+
+function add(text, me) {
+  const d = document.createElement("div");
+  d.className = me ? "msg me" : "msg"; d.textContent = text;
+  log.append(d); log.scrollTop = log.scrollHeight; return d;
+}
+function demoReply(t) {
+  t = t.toLowerCase();
+  if (/price|cost|fee/.test(t)) return "Starting prices: checkup $60, whitening $149, implants $1,200, aligners $2,500. A dentist confirms your quote.";
+  if (/book|appoint/.test(t)) return "Use the appointment form on this page and choose your preferred date. Our team will confirm the time.";
+  if (/hour|open|time/.test(t)) return "We're open Monday to Saturday, 9 am to 7 pm.";
+  if (/pain|swell|bleed|emergency/.test(t)) return "Please call a dentist promptly. For facial swelling with trouble breathing or swallowing, or bleeding that won't stop, go to emergency care now.";
+  return "I can help with prices, booking and clinic hours.";
+}
+let busy = false;
+async function send(text) {
+  if (!text || busy) return;
+  busy = true; add(text, true);
+  const bubble = add("Typing…");
+  try {
+    const r = await fetch(CHAT_API_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text }), signal: AbortSignal.timeout(15000) });
+    const data = await r.json();
+    if (!r.ok || !data.reply) throw new Error();
+    bubble.textContent = data.reply;
+  } catch {
+    bubble.textContent = demoReply(text);
+  }
+  log.scrollTop = log.scrollHeight; busy = false;
+}
+$("#cf").addEventListener("submit", e => { e.preventDefault(); const t = input.value.trim(); if (!busy) { input.value = ""; send(t); } });
+document.querySelectorAll(".chips button").forEach(b => b.onclick = () => send(b.textContent));
+</script>
+</body>
+</html>
